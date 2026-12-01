@@ -38,8 +38,7 @@ export function NavMain({
               variant="outline"
             >
               <MailIcon
-              />
-              <span className="sr-only">Inbox</span>
+p              <span className="sr-only">Inbox</span>
             </Button> */}
           </SidebarMenuItem>
         </SidebarMenu>
