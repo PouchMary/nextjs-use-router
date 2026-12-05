@@ -1,3 +1,5 @@
+"use client";
+
 import { useForm } from "react-hook-form";
 
 interface LoginRequestType{
@@ -17,10 +19,10 @@ interface LoginRequestType{
 export default function LoginForm() {
   // useform (register handlesubmit formstate)
   const {
-    Login,
+    register,
     handleSubmit,
     formState: { errors },
-  } = useForm({
+  } = useForm<LoginRequestType>({
     defaultValues: {
       username: "ISTAD",
       phoneNumber: "",
@@ -30,7 +32,7 @@ export default function LoginForm() {
         road: "",
         linkAddress: "",
       },
-      email: "",
+      email: "mary@gmail.com",
       password: "wHn%CVNsZv68cFT@15",
       confirmPassword: "KS&sw$P8JqdlB",
       profile:
@@ -82,11 +84,11 @@ export default function LoginForm() {
           <input
             id="email"
             type="email"
-            placeholder="m@example.com"
+            placeholder="mary@gmail.com"
             className="flex h-9 w-full rounded-md border border-zinc-200 bg-transparent px-3 py-1 text-sm shadow-sm transition-colors placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-950 disabled:cursor-not-allowed disabled:opacity-50"
 
             // get the input value email
-            {...Login ("email")}
+            {...register("email")}
           />
         </div>
 
@@ -104,7 +106,7 @@ export default function LoginForm() {
             className="flex h-9 w-full rounded-md border border-zinc-200 bg-transparent px-3 py-1 text-sm shadow-sm transition-colors placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-950 disabled:cursor-not-allowed disabled:opacity-50"
 
             // get the input value password
-            {...Login ("password")}
+            {...register("password")}
           />
         </div>
 
@@ -112,10 +114,10 @@ export default function LoginForm() {
         {/* Submit Button */}
         <button
           type="submit"
-          className="inline-flex h-9 w-full items-center justify-center rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-50 shadow transition-colors hover:bg-zinc-900/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-950 disabled:pointer-events-none disabled:opacity-50"
+          className="inline-flex h-9 w-full items-center justify-center rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-50 shadow transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-950 disabled:pointer-events-none disabled:opacity-50"
 
             // get the input value confirm password
-            {...Login ("confirmPassword")}
+            {...register("confirmPassword")}
         >
           Login
         </button>
