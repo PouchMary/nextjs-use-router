@@ -1,33 +1,20 @@
 
-import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
-
-// export function GET(req:NextResponse){
-//     const person= {
-//         "name": "ling ling",
-//         "age": "27",
-//         "dob": "28-01-1999"
-//     }
-//     return NextResponse.json(cookies);
-// }
-
-export async function POST(reqeust: NextRequest) {
+export async function POST(request: NextRequest) {
   try {
+    const registerData = await request.json();
+    const baseUrl = process.env.ISHOP_BASE_URL;
 
-    // add refreshToken into cookie (browser)
-    // const cookieData = cookies()
-    // const cookieName = 'refresh_ishop_token';
-    // const cookieValue = responseData?.refreshToken;
-    // (await cookieData).set(cookieName, cookieValue)
+    if (!baseUrl) {
+      return NextResponse.json(
+        { error: "Please register try again." },
+        { status: 500 },
+      );
+    }
 
-
-    const registerData = await reqeust.json();
-    console.log(`Register Data:`, registerData);
-
-    // login fo register to server
     const response = await fetch(
-      `${process.env.ISHOP_BASE_URL}/users/user-singup?emailverified=true`,
+      `${baseUrl}/users/user-singup?emailverified=true`,
       {
         method: "POST",
         headers: {
@@ -38,8 +25,12 @@ export async function POST(reqeust: NextRequest) {
     );
 
     const responseData = await response.json();
-    return NextResponse.json(responseData);
+    return NextResponse.json(responseData, { status: response.status });
   } catch (error) {
-    console.log(error);
+    console.error("Registration request failed:", error);
+    return NextResponse.json(
+      { error: "Please register and try again." },
+      { status: 500 },
+    );
   }
 }

@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(reqeust: NextRequest) {
@@ -18,6 +19,13 @@ export async function POST(reqeust: NextRequest) {
     );
 
     const responseData = await response.json();
+
+    // add refreshToken
+    const cookieData = cookies() 
+    const cookieName = 'refresh_ishop_token';
+    const cookieValue = responseData?.refresh_token;
+    (await cookieData).set(cookieName,cookieValue)
+
     return NextResponse.json(responseData);
   } catch (error) {
     console.log(error);
