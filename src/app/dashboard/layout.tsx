@@ -12,6 +12,8 @@ const sections = [
   { href: "/dashboard/product", label: "Products" },
   { href: "/dashboard/team", label: "Team" },
   { href: "/dashboard/users", label: "Users" },
+  { href: "/dashboard/data-table", label: "Data Table" },
+  { href: "/dashboard/payments", label: "Payments" },
 ];
 
 export default function DashboardLayout({
